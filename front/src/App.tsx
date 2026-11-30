@@ -54,6 +54,14 @@ function Header() {
           </form>
           <nav className="header-actions" aria-label="Navegación principal">
             <Link
+              href="/catalogo"
+              className="header-action mobile-catalog-link"
+              aria-current={pathname === "/catalogo" ? "page" : undefined}
+            >
+              <Icon name="search" />
+              <span>Catálogo</span>
+            </Link>
+            <Link
               href="/favoritos"
               className="header-action"
               aria-label={`Favoritos ${shop.favorites.length}, productos guardados`}
