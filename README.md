@@ -122,6 +122,8 @@ El arranque local completo está disponible con Docker Compose. El flujo de CI, 
 
 ## Vercel y Neon
 
+La [demo pública](https://ihm-repository.vercel.app/) incluye el catálogo de nueve productos y la confirmación simulada.
+
 `vercel.json` publica el frontend Vite y el contenedor Spring Boot como servicios de un proyecto. Las páginas del catálogo y las peticiones a `/api` usan el mismo dominio HTTPS. Spring Boot conserva el JDK 21 de `back/Dockerfile`. Para el despliegue, Neon aporta PostgreSQL. El entorno de Docker Compose usa MySQL 8.4.
 
 Vincula la raíz del repositorio a un proyecto Vercel y conecta una base Neon desde Marketplace. Habilita las variables de conexión en Production y Preview. Configura `SPRING_PROFILES_ACTIVE=neon` y `PORT=8080` en ambos entornos. Los datos de conexión `PGHOST`, `PGHOST_UNPOOLED`, `PGDATABASE`, `PGUSER` y `PGPASSWORD` se toman de la integración y los consume el servidor. Usa un origen exacto en `FRONTEND_ORIGINS` solo si hace falta un cliente web en otro dominio.
@@ -135,4 +137,4 @@ vercel promote <url-del-despliegue>
 
 Después de publicar, verifica en el dominio la apertura directa de una ficha y la simulación con dos productos. En el proyecto se aplica una regla de firewall de 20 solicitudes por minuto por IP para `POST /api/checkout/simulate`. [Servicios en Vercel](https://vercel.com/docs/services) · [Integración Neon](https://neon.com/docs/guides/vercel-managed-integration).
 
-Desde `front` se puede repetir la verificación HTTP y de navegador con `IHM_LIVE_API=1 IHM_TEST_BASE_URL=https://<dominio> npx playwright test integration.spec.ts`. Las confirmaciones generadas son académicas.
+Desde `front` se puede repetir la verificación de navegador con `IHM_LIVE_API=1 IHM_TEST_BASE_URL=https://ihm-repository.vercel.app npx playwright test integration.spec.ts`. Las confirmaciones generadas son académicas.
