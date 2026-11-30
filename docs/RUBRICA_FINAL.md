@@ -30,3 +30,16 @@ Abre la [ficha Philips de demostración](http://localhost:5173/producto/philips-
 El primer reto es evitar colocar la freidora sobre una pared o un techo. El hit test comprueba que la normal de la superficie apunte hacia arriba, con tolerancia de 20°. Si se pierde la detección, se oculta el círculo y Colocar vuelve a quedar deshabilitado. El segundo reto es mover el producto sin saltos involuntarios. La posición permanece fija hasta que se elige Recolocar y se confirma una nueva ubicación. [Especificación del hit test WebXR](https://immersive-web.github.io/hit-test/) · [Dimensiones oficiales Philips](https://acc.philips.com.pe/c-p/HD9270_91/essential-airfryer-xl).
 
 Para demostrarlo en un equipo compatible, apunta primero a una pared, luego a una encimera, coloca, gira, pulsa Recolocar y vuelve a confirmar en otro lugar. Cierra la sesión. La prueba `rubrica-kitchen.spec.ts` verifica las dimensiones del modelo, la alternativa 3D, la denegación de permiso y la secuencia de colocación con datos WebXR emulados.
+
+## 3. Tecnologías emergentes integradas
+
+Los dos accesos están en el buscador que acompaña al catálogo. Ambos llevan a un resultado utilizable dentro del primer recorrido y se pueden demostrar de forma independiente de la RA.
+
+| Tecnología | Demostración | Aporte al proceso |
+| --- | --- | --- |
+| Reconocimiento de voz web | Abre el micrófono, elige Iniciar micrófono, di «Philips», revisa o corrige la transcripción y elige Buscar en catálogo. | Alternativa al teclado al buscar un producto. El texto sigue siendo editable y el usuario decide cuándo buscar. |
+| Lectura visual de QR en el navegador | Abre el lector y escanea el [código de ejemplo](../front/public/images/qr-philips-essential.png) con la cámara o selecciona el PNG. Tras validar que el código pertenece a la demo y que el producto existe, elige Abrir ficha del producto. | Lleva de una ficha impresa o mostrada en otra pantalla al producto exacto. Ignora enlaces externos contenidos en códigos ajenos. |
+
+La búsqueda usa reconocimiento en español de Perú cuando el navegador lo ofrece y conserva la escritura manual si el permiso se deniega o falla el servicio. El navegador puede usar su servicio remoto para el reconocimiento. La aplicación recibe texto y sus solicitudes al catálogo siguen el mismo contrato de búsqueda existente. El lector QR usa la cámara sin audio y la libera al terminar o cerrar el panel. Procesa imágenes PNG, JPG y WebP de hasta 5 MB en el navegador. Para la cámara se requiere HTTPS o `localhost`. [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API) · [Captura de medios](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) · [jsQR](https://github.com/cozmo/jsQR).
+
+Las pruebas automatizadas confirman la edición de la transcripción, la denegación de micrófono, la lectura del PNG y de fotogramas de una cámara emulada, el rechazo de un QR externo y la liberación del flujo de video. El diálogo reconoce los códigos con formato `IHM:PRODUCTO:<id>` y consulta la ficha existente en la API.

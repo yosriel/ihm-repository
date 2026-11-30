@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "./router";
 import { navigate, useLocation } from "./navigation";
@@ -10,6 +10,9 @@ import { Product, Favorites, Compare } from "./pages/Product";
 import { Cart, DeliveryPage, ReviewPage, Confirmation } from "./pages/Checkout";
 import "./App.css";
 import { Support } from "./components/Support";
+import { VoiceSearch } from "./components/VoiceSearch";
+
+const CodeSearch = lazy(() => import("./components/CodeSearch"));
 
 function Header() {
   const { pathname, search } = useLocation();
@@ -17,14 +20,17 @@ function Header() {
     () => new URLSearchParams(search).get("q") || "",
   );
   const shop = useShop();
+  const [searchTool, setSearchTool] = useState<"voice" | "code" | null>(null);
   const count = shop.cart.reduce((sum, item) => sum + item.quantity, 0);
+  function searchProducts(text: string) {
+    const query = text.trim();
+    setTerm(query);
+    setSearchTool(null);
+    navigate(query ? `/catalogo?q=${encodeURIComponent(query)}` : "/catalogo");
+  }
   function submit(event: FormEvent) {
     event.preventDefault();
-    navigate(
-      term.trim()
-        ? `/catalogo?q=${encodeURIComponent(term.trim())}`
-        : "/catalogo",
-    );
+    searchProducts(term);
   }
   return (
     <>
@@ -46,11 +52,29 @@ function Header() {
               maxLength={120}
               value={term}
               onChange={(event) => setTerm(event.target.value)}
-              placeholder="¿Qué estás buscando para tu cocina?"
+              placeholder="Buscar productos"
             />
-            <button type="submit" aria-label="Buscar">
-              <Icon name="search" size={20} />
-            </button>
+            <div className="search-actions">
+              <button
+                type="button"
+                aria-label="Buscar por voz"
+                aria-haspopup="dialog"
+                onClick={() => setSearchTool("voice")}
+              >
+                <Icon name="microphone" size={20} />
+              </button>
+              <button
+                type="button"
+                aria-label="Buscar por código QR"
+                aria-haspopup="dialog"
+                onClick={() => setSearchTool("code")}
+              >
+                <Icon name="qr" size={20} />
+              </button>
+              <button type="submit" aria-label="Buscar">
+                <Icon name="search" size={20} />
+              </button>
+            </div>
           </form>
           <nav className="header-actions" aria-label="Navegación principal">
             <Link
@@ -104,6 +128,29 @@ function Header() {
         </nav>
         <Support />
       </header>
+      {searchTool === "voice" && (
+        <VoiceSearch
+          onClose={() => setSearchTool(null)}
+          onSearch={searchProducts}
+        />
+      )}
+      {searchTool === "code" && (
+        <Suspense
+          fallback={
+            <p className="sr-only" role="status">
+              Cargando lector QR…
+            </p>
+          }
+        >
+          <CodeSearch
+            onClose={() => setSearchTool(null)}
+            onProduct={(id) => {
+              setSearchTool(null);
+              navigate(`/producto/${encodeURIComponent(id)}`);
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

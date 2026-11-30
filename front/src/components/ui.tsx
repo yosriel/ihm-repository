@@ -13,6 +13,17 @@ export function Icon({ name, size = 22 }: { name: string; size?: number }) {
         <path d="m16 16 5 5" />
       </>
     ),
+    microphone: (
+      <>
+        <rect x="9" y="3" width="6" height="12" rx="3" />
+        <path d="M6 11v1a6 6 0 0 0 12 0v-1m-6 7v3m-3 0h6" />
+      </>
+    ),
+    qr: (
+      <>
+        <path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zM12 4v3m0 4v3m4-2h5m-8 6h3v3m3-6h2v6m-9-4v4" />
+      </>
+    ),
     heart: (
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
     ),
