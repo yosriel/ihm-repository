@@ -1,0 +1,68 @@
+.kitchen-content {
+  display: grid;
+  gap: 14px;
+}
+.kitchen-content p,
+.kitchen-overlay p {
+  margin: 0;
+}
+.kitchen-preview {
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 48% 43%, #f7f8f1, #dfe8da);
+}
+.kitchen-preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kitchen-actions,
+.kitchen-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kitchen-actions > button {
+  min-height: 44px;
+}
+.kitchen-overlay:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px
+    max(24px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.kitchen-overlay-guide,
+.kitchen-overlay-actions {
+  max-width: 480px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--forest);
+  pointer-events: auto;
+}
+.kitchen-overlay h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.kitchen-overlay-actions {
+  justify-content: center;
+}
+.kitchen-overlay-actions button {
+  min-height: 44px;
+  padding-inline: 13px;
+}
+
+@media (max-width: 540px) {
+  .kitchen-actions > button {
+    flex: 1 1 140px;
+    white-space: normal;
+  }
+}

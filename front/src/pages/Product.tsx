@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Link } from "../router";
 import { useRemote } from "../services/api";
@@ -18,11 +18,15 @@ import {
 } from "../components/ui";
 import { money, focusHeading } from "../utils";
 
+const KitchenExperience = lazy(() => import("../components/KitchenExperience"));
+
 export function Product({ id }: { id: string }) {
   const remote = useRemote<ProductType>(`/products/${encodeURIComponent(id)}`);
   const shop = useShop();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [showKitchen, setShowKitchen] = useState(false);
+  const kitchenTrigger = useRef<HTMLButtonElement>(null);
   if (remote.loading)
     return (
       <section className="section">
@@ -59,6 +63,31 @@ export function Product({ id }: { id: string }) {
       <div className="product-detail">
         <div className="detail-image">
           <ProductImage product={product} />
+          {product.id === "philips-essential" && (
+            <div className="kitchen-entry">
+              <button
+                ref={kitchenTrigger}
+                className="button secondary"
+                onClick={() => setShowKitchen(true)}
+              >
+                Ver en mi cocina
+              </button>
+              {showKitchen && (
+                <Suspense
+                  fallback={<span role="status">Cargando vista 3D…</span>}
+                >
+                  <KitchenExperience
+                    onClose={() => {
+                      setShowKitchen(false);
+                      requestAnimationFrame(() =>
+                        kitchenTrigger.current?.focus(),
+                      );
+                    }}
+                  />
+                </Suspense>
+              )}
+            </div>
+          )}
         </div>
         <div className="detail-copy">
           <p className="eyebrow">

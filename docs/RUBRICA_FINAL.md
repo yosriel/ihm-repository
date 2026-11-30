@@ -15,3 +15,18 @@ Se conservan dos recorridos de la tienda académica.
 | Navegación inferior en móvil | Reconocimiento y alcance. El catálogo, favoritos y carrito permanecen a la vista, con texto e indicador de página activa. | Activar el carrito desde la ficha y comprobar que la barra de comparación queda encima de la navegación. |
 
 La prueba `rubrica-responsive.spec.ts` recorre ambos procesos a 320, 390, 768 y 1440 CSS px, comprueba ausencia de desbordamiento y usa la API simulada de pruebas. La navegación inferior se activa hasta 540 px y reserva el área segura inferior del dispositivo.
+
+## 2. Usabilidad en realidad aumentada
+
+Abre la [ficha Philips de demostración](http://localhost:5173/producto/philips-essential) y elige **Ver en mi cocina**. La vista previa permite reconocer el volumen y girar el modelo. La RA inmersiva usa una sesión WebXR con cámara, detección de superficies y controles en pantalla. En Chrome para Android requiere un equipo compatible con ARCore y un origen seguro. En otros equipos queda disponible la vista 3D con las medidas. [Requisitos WebXR en Android](https://developers.google.com/ar/develop/webxr).
+
+| Principio | Aplicación en el prototipo |
+| --- | --- |
+| Escala real | La geometría mide 31,5 cm de ancho, 30,7 cm de alto y 40,3 cm de fondo, en relación 1:1 con el modelo de referencia HD9270/91. La apariencia es aproximada. No se admite escalar en RA. |
+| Guía inicial | El panel explica cómo empezar. Dentro de la cámara se pide apuntar a una mesa o encimera despejada y mover el teléfono despacio. |
+| Retroalimentación | El círculo indica dónde se colocará el producto. El texto anuncia la detección y luego confirma la colocación. |
+| Control del usuario | Colocar requiere confirmación. Girar conserva la escala. Recolocar vuelve a buscar una superficie y Salir devuelve a la vista previa. |
+
+El primer reto es evitar colocar la freidora sobre una pared o un techo. El hit test comprueba que la normal de la superficie apunte hacia arriba, con tolerancia de 20°. Si se pierde la detección, se oculta el círculo y Colocar vuelve a quedar deshabilitado. El segundo reto es mover el producto sin saltos involuntarios. La posición permanece fija hasta que se elige Recolocar y se confirma una nueva ubicación. [Especificación del hit test WebXR](https://immersive-web.github.io/hit-test/) · [Dimensiones oficiales Philips](https://acc.philips.com.pe/c-p/HD9270_91/essential-airfryer-xl).
+
+Para demostrarlo en un equipo compatible, apunta primero a una pared, luego a una encimera, coloca, gira, pulsa Recolocar y vuelve a confirmar en otro lugar. Cierra la sesión. La prueba `rubrica-kitchen.spec.ts` verifica las dimensiones del modelo, la alternativa 3D, la denegación de permiso y la secuencia de colocación con datos WebXR emulados.

@@ -929,6 +929,13 @@ legend {
   color: var(--muted);
   margin-top: 22px;
 }
+.kitchen-entry {
+  display: grid;
+  flex: none;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 16px;
+}
 .detail-copy {
   padding-top: 5px;
 }
