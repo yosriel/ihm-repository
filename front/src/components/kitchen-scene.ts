@@ -99,14 +99,16 @@ export function showFryerPreview(container: HTMLDivElement) {
     model.rotation.y = angle;
     renderer.render(scene, camera);
   }
-  const observer = new ResizeObserver(() => {
+  function resize() {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     draw();
-  });
+  }
+  resize();
+  const observer = new ResizeObserver(resize);
   observer.observe(container);
   return {
     rotate() {

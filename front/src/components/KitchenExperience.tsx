@@ -19,15 +19,17 @@ function Preview() {
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
+    let closed = false;
+    queueMicrotask(() => {
+      if (closed || !container.current) return;
       try {
-        controls.current = showFryerPreview(container.current!);
+        controls.current = showFryerPreview(container.current);
       } catch {
         setUnavailable(true);
       }
     });
     return () => {
-      cancelAnimationFrame(frame);
+      closed = true;
       controls.current?.dispose();
       controls.current = null;
     };
