@@ -56,7 +56,7 @@ export function Product({ id }: { id: string }) {
       <nav className="breadcrumbs" aria-label="Ubicación">
         <Link href="/">Inicio</Link>
         <Icon name="chevron" size={12} />
-        <Link href="/catalogo">Freidoras</Link>
+        <Link href="/catalogo">Catálogo</Link>
         <Icon name="chevron" size={12} />
         <span>{product.brand}</span>
       </nav>
@@ -274,7 +274,7 @@ export function Compare() {
   return (
     <section className="section">
       <PageTitle eyebrow="ELIGE CON CALMA" title="Compara lo que importa">
-        Hasta tres freidoras, con sus diferencias a la vista.
+        Hasta tres productos, con sus diferencias a la vista.
       </PageTitle>
       {data.loading ? (
         <Loading />

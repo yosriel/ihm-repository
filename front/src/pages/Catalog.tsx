@@ -28,11 +28,11 @@ export function Home() {
             <br />a tu <em>manera.</em>
           </h1>
           <p>
-            Encuentra la freidora que va contigo.
+            Encuentra lo que necesitas para tu cocina.
             <br />
-            Compara con calma y elige cómo recibirla.
+            Compara con calma y elige cómo recibir tu compra.
           </p>
-          <Link className="button lime" href="/catalogo">
+          <Link className="button lime" href="/catalogo?q=freidora">
             Explorar freidoras <Icon name="arrow" />
           </Link>
           <div className="hero-caption">
@@ -86,11 +86,11 @@ export function Home() {
       <section className="section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">ENCUENTRA TU FAVORITA</p>
+            <p className="eyebrow">EXPLORA EL CATÁLOGO</p>
             <h2>Más posibilidades en tu cocina</h2>
           </div>
           <Link className="text-link" href="/catalogo">
-            Ver todas <Icon name="arrow" size={18} />
+            Ver catálogo <Icon name="arrow" size={18} />
           </Link>
         </div>
         {products.loading ? (
@@ -121,12 +121,20 @@ export function Home() {
           que necesitas para comparar, en un mismo lugar.
         </p>
         <Link className="text-link" href="/catalogo">
-          Encuentra la tuya <Icon name="arrow" size={18} />
+          Explora el catálogo <Icon name="arrow" size={18} />
         </Link>
       </section>
     </>
   );
 }
+const productTypes = [
+  { query: "", label: "Todos" },
+  { query: "freidora", label: "Freidoras" },
+  { query: "cafetera", label: "Cafeteras" },
+  { query: "licuadora", label: "Licuadoras" },
+  { query: "hervidor", label: "Hervidores" },
+];
+
 const filterNames: Record<string, string> = {
   minPrice: "Desde",
   maxPrice: "Hasta",
@@ -337,18 +345,31 @@ export function Catalog() {
       <nav className="breadcrumbs" aria-label="Ubicación">
         <Link href="/">Inicio</Link>
         <Icon name="chevron" size={12} />
-        <span>Freidoras de aire</span>
+        <span>Catálogo</span>
       </nav>
       <PageTitle
-        eyebrow="MÁS SABOR, MENOS COMPLICACIONES"
         title={
           params.get("q")
             ? `Resultados para “${params.get("q")}”`
-            : "Encuentra tu próxima freidora"
+            : "Productos para tu cocina"
         }
       >
         Elige la capacidad, el precio y la entrega que van contigo.
       </PageTitle>
+      <nav className="catalog-product-types" aria-label="Tipos de producto">
+        {productTypes.map(({ query, label }) => (
+          <Link
+            key={query}
+            className="button secondary"
+            href={query ? `/catalogo?q=${query}` : "/catalogo"}
+            aria-current={
+              (params.get("q") || "") === query ? "page" : undefined
+            }
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
       <div className="catalog-tools">
         <div className="filter-buttons">
           {[

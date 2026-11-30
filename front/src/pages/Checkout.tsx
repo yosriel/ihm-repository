@@ -83,7 +83,7 @@ export function Cart() {
       </PageTitle>
       {!shop.cart.length ? (
         <Empty title="Tu carrito tiene espacio para algo bueno">
-          Explora nuestras freidoras y encuentra la que va contigo.
+          Explora el catálogo y encuentra lo que necesitas para tu cocina.
         </Empty>
       ) : data.loading ? (
         <Loading text="Actualizando precios y disponibilidad…" />

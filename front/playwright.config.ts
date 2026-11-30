@@ -1,4 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
+const deployedUrl = process.env.IHM_TEST_BASE_URL;
+
 export default defineConfig({
   testDir: "./tests",
   timeout: 30000,
@@ -8,7 +10,7 @@ export default defineConfig({
   workers: 3,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: deployedUrl || "http://localhost:5173",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     launchOptions: {
@@ -28,9 +30,11 @@ export default defineConfig({
       use: { ...devices["iPhone 13"], defaultBrowserType: "chromium" },
     },
   ],
-  webServer: {
-    command: "npm run dev -- --host localhost",
-    url: "http://localhost:5173",
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: deployedUrl
+    ? undefined
+    : {
+        command: "npm run dev -- --host localhost",
+        url: "http://localhost:5173",
+        reuseExistingServer: !process.env.CI,
+      },
 });

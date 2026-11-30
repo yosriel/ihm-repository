@@ -180,6 +180,17 @@
 .category-nav a:last-child {
   margin-left: auto;
 }
+.catalog-product-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.catalog-product-types a[aria-current="page"] {
+  border-color: var(--forest);
+  background: #edf2e7;
+  text-decoration: underline;
+}
 .skip-link {
   position: fixed;
   top: 10px;
@@ -2062,6 +2073,7 @@ dl {
   }
   .section-heading {
     align-items: flex-start;
+    flex-wrap: wrap;
     gap: 14px;
     margin-bottom: 24px;
   }

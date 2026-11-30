@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 test.skip(
   !process.env.IHM_LIVE_API,
-  "Set IHM_LIVE_API=1 to run against the real local backend and MySQL.",
+  "Set IHM_LIVE_API=1 to run against the real API and database.",
 );
 test("real API: search, filters, product, cart, pickup, persisted simulation", async ({
   page,
@@ -65,4 +65,55 @@ test("real API: reviewed home address produces server totals and confirmation", 
     page.getByRole("heading", { name: "Confirmación completada" }),
   ).toBeVisible();
   await expect(page.locator(".confirmation-receipt")).toContainText("401.90");
+});
+
+test("real API: buy a coffee maker and a blender in the same simulated checkout", async ({
+  page,
+}) => {
+  await page.goto("/catalogo");
+  const types = page.getByRole("navigation", { name: "Tipos de producto" });
+  for (const [section, product] of [
+    ["Cafeteras", "Cafetera de goteo 1.25 L"],
+    ["Licuadoras", "Licuadora con vaso de vidrio 1.5 L"],
+  ]) {
+    await types.getByRole("link", { name: section, exact: true }).click();
+    await page.getByRole("link", { name: product, exact: true }).click();
+    const image = page.getByRole("img", {
+      name: `Casa Demo, ${product}`,
+      exact: true,
+    });
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        image.evaluate((element: HTMLImageElement) => element.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    await page.getByRole("button", { name: "Agregar al carrito" }).click();
+    if (section === "Cafeteras") {
+      await page.getByRole("link", { name: "Seguir explorando" }).click();
+    }
+  }
+  await page.getByRole("link", { name: "Ver carrito", exact: true }).click();
+  await expect(page.locator(".cart-line")).toHaveCount(2);
+  await page.getByRole("link", { name: "Continuar con la entrega" }).click();
+  await page.locator("input[value=pickup]").check();
+  await page.getByRole("button", { name: "Continuar a revisión" }).click();
+  await expect(page.locator(".summary-total")).toContainText("289.80");
+  await page.getByLabel("Acepto las condiciones de compra.").check();
+  const completed = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/checkout/simulate") &&
+      response.request().method() === "POST",
+  );
+  await page.getByRole("button", { name: "Confirmar compra" }).click();
+  const confirmation = await completed;
+  expect(confirmation.status()).toBe(200);
+  expect(await confirmation.json()).toMatchObject({
+    simulated: true,
+    itemCount: 2,
+    total: 289.8,
+  });
+  await expect(
+    page.getByRole("heading", { name: "Confirmación completada" }),
+  ).toBeVisible();
 });

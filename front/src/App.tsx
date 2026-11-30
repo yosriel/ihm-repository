@@ -52,7 +52,7 @@ function Header() {
               maxLength={120}
               value={term}
               onChange={(event) => setTerm(event.target.value)}
-              placeholder="Buscar productos"
+              placeholder="Buscar"
             />
             <div className="search-actions">
               <button
@@ -111,9 +111,11 @@ function Header() {
         <nav className="category-nav" aria-label="Explorar">
           <Link
             href="/catalogo"
-            aria-current={pathname === "/catalogo" ? "page" : undefined}
+            aria-current={
+              pathname === "/catalogo" && !search ? "page" : undefined
+            }
           >
-            Freidoras de aire
+            Catálogo
           </Link>
           <Link href="/catalogo?maxPrice=400">Hasta S/ 400</Link>
           <Link href="/catalogo?delivery=pickup">Con opción de retiro</Link>

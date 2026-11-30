@@ -18,11 +18,11 @@ class ProductControllerTests {
     private MockMvc mockMvc;
 
     @Test
-    void exposesSixDemoProductsWithTheirDeliveryOptions() throws Exception {
+    void exposesNineDemoProductsWithTheirDeliveryOptions() throws Exception {
         mockMvc.perform(get("/api/products"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.totalElements").value(6))
-            .andExpect(jsonPath("$.items.length()").value(6))
+            .andExpect(jsonPath("$.totalElements").value(9))
+            .andExpect(jsonPath("$.items.length()").value(9))
             .andExpect(jsonPath("$.items[0].id").value("philips-essential"))
             .andExpect(jsonPath("$.items[0].price").value(599))
             .andExpect(jsonPath("$.items[0].maxQuantity").value(2))
@@ -74,7 +74,7 @@ class ProductControllerTests {
             .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(0))
             .andExpect(jsonPath("$.items").isEmpty()).andExpect(jsonPath("$.totalPages").value(0));
         mockMvc.perform(get("/api/catalog/filters"))
-            .andExpect(status().isOk()).andExpect(jsonPath("$.brands.length()").value(4))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.brands.length()").value(5))
             .andExpect(jsonPath("$.sellers.length()").value(2));
     }
 

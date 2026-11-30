@@ -1,12 +1,12 @@
 # Contrato de API para el equipo frontend
 
-Versión de entrega: 2 de noviembre de 2026. Backend Spring Boot 4.1.2, Java 21 y MySQL. Esta API sirve una demostración académica; no procesa pagos, pedidos comerciales ni reservas de stock.
+Versión de despliegue del 30 de noviembre de 2026. Backend Spring Boot 4.1.2 y Java 21, con MySQL local y PostgreSQL de Neon en Vercel. Esta API sirve una demostración académica.
 
 ## Conexión
 
 Base local: `http://localhost:8080/api`. Todas las respuestas de negocio usan JSON. Los POST requieren `Content-Type: application/json`; se recomienda `Accept: application/json`.
 
-En desarrollo pueden usar el proxy `/api` del proyecto Vite existente o llamar a la base HTTP. Para un origen distinto, configurar `FRONTEND_ORIGINS` en el proceso del backend, con valores exactos separados por comas. El valor predeterminado es `http://localhost:5173`. No se requieren cookies ni credenciales de navegador. Las credenciales MySQL se configuran exclusivamente en el backend.
+El frontend usa rutas relativas `/api`. En desarrollo las recibe el proxy de Vite y en Vercel las recibe el contenedor Spring Boot bajo el mismo dominio. Si se habilita otro cliente web, configura `FRONTEND_ORIGINS` con orígenes exactos separados por comas. Las credenciales de la base pertenecen al servidor.
 
 | Método | Ruta relativa a `/api` | Propósito |
 | --- | --- | --- |
@@ -152,7 +152,7 @@ Respuesta 200:
 {"subtotal": 778.00, "delivery": 12.90, "total": 790.90, "currency": "PEN", "itemCount": 2}
 ```
 
-`itemCount` es la suma de unidades. El servidor obtiene los precios de MySQL. Los campos de precio o totales que añada el cliente no alteran el cálculo. La lista no puede estar vacía, tener más de 48 líneas, repetir un producto ni incluir productos inexistentes. Las cantidades deben ser enteras, positivas y respetar stock y límite. El retiro se rechaza si algún producto solo admite domicilio. Una cotización no escribe una simulación ni reserva existencias.
+`itemCount` es la suma de unidades. El servidor consulta los precios en el catálogo de la base. Puede cotizar varios productos distintos, por ejemplo una cafetera de goteo y una licuadora. La lista no puede estar vacía, tener más de 48 líneas, repetir un producto ni incluir productos inexistentes. Las cantidades deben ser enteras, positivas y respetar stock y límite. El retiro se rechaza si algún producto solo admite domicilio. La cotización no registra una compra.
 
 Solicitar una nueva cotización al cambiar productos, cantidades o modalidad y descartar respuestas que ya no correspondan al estado actual. El cliente no debe habilitar el cierre con una estimación local.
 
@@ -190,7 +190,7 @@ Respuesta 200:
 }
 ```
 
-El identificador mostrado es ilustrativo: la implementación genera uno propio. Se guardan resultado y líneas dentro de una transacción MySQL. No se guardan la dirección ni la referencia en texto; se conserva una huella SHA-256 de la carga normalizada para detectar reintentos distintos. No hay cobro, envío, pedido real ni descuento de stock.
+El servidor genera el identificador y guarda el resultado y sus líneas dentro de una transacción JDBC. Para detectar reintentos distintos se conserva una huella SHA-256 de la carga normalizada. La compra es simulada y sus registros carecen de dirección y referencia en texto.
 
 Misma clave y mismos datos devuelve el resultado ya guardado, incluso si cambió el precio del catálogo. El orden de las líneas y los ceros decimales de la cantidad no cambian el significado de la solicitud. Misma clave con datos distintos devuelve **409** y `field: "idempotencyKey"`. Si la persona modifica la solicitud después de un error, debe usar otra clave; un simple reintento de red reutiliza la original.
 

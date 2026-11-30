@@ -16,6 +16,22 @@ Las fotografías son referenciales. Los nombres de variantes, precios, vendedore
 
 Las imágenes de Oster se localizaron mediante el catálogo público del sitio oficial, consultando los modelos CKSTAF60WDDF y CKSTAF40WDDF. Las fotografías de Taurus e Imaco se localizaron mediante búsqueda de imágenes y sus colecciones oficiales; la de Philips se obtuvo de la ficha oficial enlazada.
 
-Se conservó la fotografía original y se exportó una copia JPEG optimizada, con orientación corregida y tamaño máximo de 800 × 800 px para productos y 1100 × 1100 px para la fotografía de ambiente. No se añadieron productos, personas, textos ni elementos generados. Los seis productos emplean fotografías distintas. Peso conjunto aproximado: 356 KB.
+La primera entrega conservó la fotografía original y exportó copias JPEG de hasta 800 × 800 px para las seis freidoras y 1100 × 1100 px para la fotografía de ambiente. Peso conjunto aproximado de esa entrega: 356 KB.
 
 La atribución identifica el origen de las fotografías y no implica patrocinio ni afiliación de los fabricantes con este proyecto académico.
+
+## Imágenes referenciales para los nuevos productos
+
+El 30 de noviembre de 2026 se generaron tres imágenes con la herramienta integrada de generación de imágenes. Se exportaron en WebP de 800 × 800 px. El catálogo las presenta junto con los datos ficticios de la marca Casa Demo.
+
+| Archivo | Sujeto solicitado |
+| --- | --- |
+| `front/public/images/cafetera-goteo.webp` | a compact domestic black drip coffee maker, practical matte-soft black upright body, simple on/off switch, removable clear glass carafe with a black handle, empty carafe seated in machine |
+| `front/public/images/licuadora-vaso.webp` | a compact kitchen countertop blender with a clear glass pitcher, fitted black lid and a brushed stainless steel base with one understated mechanical dial, empty pitcher fully seated |
+| `front/public/images/hervidor-electrico.webp` | a compact stainless-steel electric kettle with a black curved handle and lid and a discreet power base, brushed satin metal, empty kettle seated on its base |
+
+Cada solicitud se formó con el inicio, el sujeto de la tabla y el cierre siguientes.
+
+> Use case: product-mockup. Asset type: studio ecommerce product photo for a Spanish-language kitchen appliance catalog. Photograph
+
+> Single product, centered three-quarter view so the object reads clearly, isolated on a pure white background, neutral studio softbox light with subtle contact shadow, realistic materials, square composition with generous white margins and all parts completely visible. No logo, no writing, no watermark, no staging props, no duplicate object.

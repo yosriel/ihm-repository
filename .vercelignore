@@ -1,0 +1,12 @@
+.env
+.env.*
+**/.env
+**/.env.*
+.serena/
+docs/
+outputs/
+**/node_modules/
+**/dist/
+**/target/
+**/playwright-report/
+**/test-results/

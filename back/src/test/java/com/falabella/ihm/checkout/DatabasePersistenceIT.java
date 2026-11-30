@@ -20,13 +20,13 @@ import org.springframework.test.context.DynamicPropertySource;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
-@ActiveProfiles("mysql-it")
-class MySqlPersistenceIT {
+@ActiveProfiles("database-it")
+class DatabasePersistenceIT {
     @DynamicPropertySource
     static void requireDedicatedTestDatabase(DynamicPropertyRegistry registry) {
         String url = System.getenv("IT_DB_URL");
-        if (url == null || !url.matches("jdbc:mysql://[^/]+/[A-Za-z0-9_]+_test(?:\\?.*)?")) {
-            throw new IllegalArgumentException("IT_DB_URL debe señalar una base MySQL dedicada cuyo nombre termine en _test.");
+        if (url == null || !url.matches("jdbc:(mysql|postgresql)://[^/]+/[A-Za-z0-9_]+_test(?:\\?.*)?")) {
+            throw new IllegalArgumentException("IT_DB_URL debe señalar una base MySQL o PostgreSQL dedicada cuyo nombre termine en _test.");
         }
         registry.add("spring.datasource.url", () -> url);
     }
@@ -36,13 +36,14 @@ class MySqlPersistenceIT {
     @Autowired SimulationStore store;
 
     @Test
-    void appliesMigrationsToRealMySqlAndKeepsTheCatalog() throws Exception {
+    void appliesMigrationsAndKeepsTheCatalog() throws Exception {
+        String expectedEngine = System.getenv("IT_DB_URL").startsWith("jdbc:mysql:") ? "MySQL" : "PostgreSQL";
         try (var connection = dataSource.getConnection()) {
-            assertEquals("MySQL", connection.getMetaData().getDatabaseProductName());
+            assertEquals(expectedEngine, connection.getMetaData().getDatabaseProductName());
         }
-        assertEquals(6L, jdbc.sql("SELECT COUNT(*) FROM products").query(Long.class).single());
-        assertEquals(24L, jdbc.sql("SELECT COUNT(*) FROM product_features").query(Long.class).single());
-        assertEquals(2L, jdbc.sql("SELECT COUNT(*) FROM flyway_schema_history WHERE success = TRUE AND version IS NOT NULL").query(Long.class).single());
+        assertEquals(9L, jdbc.sql("SELECT COUNT(*) FROM products").query(Long.class).single());
+        assertEquals(33L, jdbc.sql("SELECT COUNT(*) FROM product_features").query(Long.class).single());
+        assertEquals(3L, jdbc.sql("SELECT COUNT(*) FROM flyway_schema_history WHERE success = TRUE AND version IS NOT NULL").query(Long.class).single());
     }
 
     @Test

@@ -1,6 +1,6 @@
 # Backend Falabella IHM
 
-API académica con Spring Boot, Java 21, JDBC y MySQL. El catálogo y las simulaciones se guardan en MySQL mediante migraciones Flyway. Los productos y precios son datos ficticios; finalizar una simulación no realiza cobros, pedidos ni reservas de inventario.
+API académica con Spring Boot 4.1.2, Java 21 y JDBC. Flyway aplica el mismo esquema en MySQL para Docker Compose y PostgreSQL de Neon en Vercel. Los nueve productos y sus precios son datos ficticios. La confirmación es una simulación académica.
 
 ## Requisitos
 
@@ -8,7 +8,7 @@ API académica con Spring Boot, Java 21, JDBC y MySQL. El catálogo y las simula
 - Docker con Docker Compose para la base local aislada, o una base MySQL propia con sus credenciales.
 - Acceso a Internet para descargar las dependencias iniciales. Maven Wrapper viene incluido.
 
-La aplicación utiliza MySQL en ejecución normal y requiere `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`. No incluye una base H2 alternativa en producción. H2 se usa exclusivamente durante las pruebas rápidas.
+El perfil predeterminado recibe `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`. H2 se usa exclusivamente durante las pruebas rápidas.
 
 ## Base local con Docker
 
@@ -42,12 +42,12 @@ Get-Content -LiteralPath .env | ForEach-Object {
 
 También puedes definir cada valor directamente, por ejemplo `$env:DB_USERNAME = 'ihm_app'`. Para contraseñas con `$`, define `DB_PASSWORD` directamente con el valor original en PowerShell; Compose necesita escapar ese carácter como `$$` en `.env`. No guardes el `.env` con credenciales en Git.
 
-Flyway aplica `V1__create_schema.sql` y `V2__seed_demo_products.sql` durante el arranque. No se utiliza creación o eliminación automática de tablas. Las migraciones deben ejecutarse sobre una base dedicada al proyecto.
+Flyway aplica `V1__create_schema.sql`, `V2__seed_demo_products.sql` y `V3__seed_kitchen_examples.sql` durante el arranque. Las migraciones deben ejecutarse sobre una base dedicada al proyecto.
 
 Por defecto, la API escucha en `http://localhost:8080`:
 
 - `GET /api/health`: estado de la aplicación.
-- `GET /actuator/health`: estado de los componentes, incluida la conexión a MySQL.
+- `GET /actuator/health`: estado de los componentes, incluida la conexión a la base.
 - `GET /api/products`: catálogo filtrado y paginado.
 - `GET /api/products/{id}`: detalle de un producto.
 - `GET /api/catalog/filters`: opciones disponibles para los filtros.
@@ -81,18 +81,22 @@ Pruebas rápidas con una base H2 temporal en modo de compatibilidad MySQL:
 .\mvnw.cmd verify
 ```
 
-Estas pruebas no requieren credenciales MySQL y no utilizan una base del equipo. Las pruebas de integración necesitan una **base MySQL de prueba dedicada**; no requieren Testcontainers. Crear una base cuyo nombre termine en `_test`, distinta de la base de desarrollo, y configurar sus credenciales:
+Estas pruebas usan H2 en memoria. Las pruebas de integración requieren una base MySQL o PostgreSQL dedicada cuyo nombre termine en `_test`. Configura las credenciales para la base de prueba.
 
 ```powershell
 $env:IT_DB_URL = 'jdbc:mysql://localhost:3307/ihm_reboot_test'
 $env:IT_DB_USERNAME = 'ihm_test'
 # Define IT_DB_PASSWORD con la contraseña de ese usuario de prueba.
-.\mvnw.cmd -Pmysql-it verify
+.\mvnw.cmd -Ddb-it verify
 ```
 
-Las migraciones también se aplican en esa base de prueba y los tests añaden simulaciones. No apuntar estas variables a información de uso real. La suite comprueba el motor MySQL, migraciones, persistencia, reintentos simultáneos e invariancia del resultado ya registrado al cambiar un precio. En esta entrega se ejecutó sobre una instancia MySQL 8.0.46 aislada en un puerto distinto del servicio existente; el Compose incluido propone MySQL 8.4.
+Para PostgreSQL, usa una URL `jdbc:postgresql://<host>/<base>_test` con la configuración TLS del proveedor. Las pruebas aplican las migraciones y comprueban catálogo, persistencia, reintentos simultáneos e invariancia del resultado al cambiar un precio. El perfil Maven `mysql-it` también sigue disponible para las ejecuciones existentes.
 
 En macOS o Linux puedes ejecutar los mismos objetivos con `sh ./mvnw` y exportar las variables de entorno antes del arranque.
+
+## Perfil Neon
+
+Activa `SPRING_PROFILES_ACTIVE=neon`. La API usa `PGHOST` con el pool de Neon para las consultas y `PGHOST_UNPOOLED` con la conexión directa para Flyway. Ambas conexiones verifican el certificado TLS y el nombre del servidor con el almacén de confianza del JDK. El perfil recibe también `PGUSER`, `PGPASSWORD` y `PGDATABASE`. [Configuración del despliegue](../README.md#vercel-y-neon).
 
 ## Si utilizas tu instalación MySQL
 
