@@ -2,6 +2,7 @@
 
 - [Informe editable en Word](Informe-final-IHC.docx)
 - [Presentación editable con notas](Presentacion-final-IHC.pptx)
+- [Matriz de principios de IHC y evidencia](MATRIZ-IHC.md)
 - [Capturas y resultados de ambos recorridos](evidencias/recorridos)
 - [Capturas y resultados de vista 3D, RA, voz y lectura QR](evidencias/tecnologias)
 - [Prueba en Chrome para Android](evidencias/android.json)
@@ -56,7 +57,7 @@ npm run audit:rubrica
 | Registro | Resultado |
 | --- | --- |
 | Navegador | 66 pruebas aprobadas, incluidas cuatro integraciones reales con API y MySQL |
-| Backend | 53 pruebas aprobadas con JDK 21 |
+| Backend | 56 pruebas aprobadas con JDK 21, incluidas tres integraciones con una base MySQL dedicada |
 | Capturas | 37 pantallas, cuatro anchos de 320, 390, 768 y 1440 CSS px |
 | Axe | Cero infracciones en los estados incluidos. Diecinueve observaciones para revisar manualmente |
 | Dependencias del frontend | Cero hallazgos de `npm audit` en las versiones instaladas |

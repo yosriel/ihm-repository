@@ -48,8 +48,12 @@ Las pruebas automatizadas confirman la edición de la transcripción, la denegac
 
 La [carpeta de entrega](entrega-final/README.md) reúne el Word, el PowerPoint editable con notas de exposición, 37 capturas y los resultados de la verificación. Hay siete capturas por cada uno de los cuatro anchos. Las nueve restantes documentan la vista 3D, estados WebXR y de voz emulados y la lectura del PNG del QR hasta la ficha real de la demo.
 
-Se ejecutaron 66 pruebas Playwright, cuatro de ellas con la API y MySQL reales. El backend aprobó 53 pruebas con JDK 21. La captura reproducible aprobó sus cinco escenarios, sin desbordamiento horizontal ni infracciones de Axe en los 37 estados. Se registraron 19 observaciones de Axe para revisión manual. Los JSON permiten consultar el detalle por pantalla.
+Se ejecutaron 66 pruebas Playwright, cuatro de ellas con la API y MySQL reales. El backend aprobó 56 pruebas con JDK 21, incluidas tres integraciones dedicadas con MySQL 8.4.13. La captura reproducible aprobó sus cinco escenarios, sin desbordamiento horizontal ni infracciones de Axe en los 37 estados. Se registraron 19 observaciones de Axe para revisión manual. Los JSON permiten consultar el detalle por pantalla.
 
 En un Samsung Galaxy A50 con Android 11 y Chrome 158, se comprobó la disponibilidad de WebXR inmersivo, voz y cámara en `localhost`. La vista 3D, el QR desde imagen y ambos recorridos con API real se ejecutaron en el navegador del teléfono mediante Chrome DevTools. [Registro de Android](entrega-final/evidencias/android.json).
 
 El guion presenta el segundo recorrido como carrito → entrega → revisión → confirmación simulada. La auditoría de accesibilidad de Falabella y sus barreras B01–B07 quedan como antecedente. Los archivos incluyen lo observado y los límites de la verificación.
+
+## 5. Calidad y sustento
+
+La [matriz de IHC](entrega-final/MATRIZ-IHC.md) vincula las decisiones táctiles, la colocación en RA, las búsquedas alternativas y el cierre de compra con un principio y un resultado observable. La matriz conserva la trazabilidad de B01–B07 y la distinción entre hallazgos de la auditoría previa y pruebas del prototipo. El informe y la presentación exponen las decisiones, las verificaciones y el alcance de los resultados.
