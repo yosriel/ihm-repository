@@ -1,0 +1,81 @@
+[
+  {
+    "file": "390-filtros.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "390-catalogo.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "390-ficha.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "390-carrito.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "span[aria-hidden=\"true\"]"
+          ],
+          [
+            ".toast > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "390-entrega.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".toast > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "390-revision.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".toast > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "390-confirmacion.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  }
+]

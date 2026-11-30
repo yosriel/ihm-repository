@@ -15,6 +15,7 @@
     "test:integration": "playwright test integration.spec.ts",
     "test:apf3": "playwright test apf3.spec.ts",
     "audit:apf3": "node ../scripts/apf3-audit.cjs",
+    "audit:rubrica": "playwright test --config playwright.evidence.config.ts",
     "format": "prettier --write src tests playwright.config.ts"
   },
   "dependencies": {

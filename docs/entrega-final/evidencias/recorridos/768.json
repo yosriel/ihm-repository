@@ -1,0 +1,78 @@
+[
+  {
+    "file": "768-filtros.jpg",
+    "width": 768,
+    "scrollWidth": 768,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".modal-intro"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "768-catalogo.jpg",
+    "width": 768,
+    "scrollWidth": 768,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "768-ficha.jpg",
+    "width": 768,
+    "scrollWidth": 768,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "768-carrito.jpg",
+    "width": 768,
+    "scrollWidth": 768,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "span[aria-hidden=\"true\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "768-entrega.jpg",
+    "width": 768,
+    "scrollWidth": 768,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".toast > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "768-revision.jpg",
+    "width": 768,
+    "scrollWidth": 768,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "768-confirmacion.jpg",
+    "width": 768,
+    "scrollWidth": 768,
+    "violations": [],
+    "needsReview": []
+  }
+]

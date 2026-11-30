@@ -43,3 +43,13 @@ Los dos accesos están en el buscador que acompaña al catálogo. Ambos llevan a
 La búsqueda usa reconocimiento en español de Perú cuando el navegador lo ofrece y conserva la escritura manual si el permiso se deniega o falla el servicio. El navegador puede usar su servicio remoto para el reconocimiento. La aplicación recibe texto y sus solicitudes al catálogo siguen el mismo contrato de búsqueda existente. El lector QR usa la cámara sin audio y la libera al terminar o cerrar el panel. Procesa imágenes PNG, JPG y WebP de hasta 5 MB en el navegador. Para la cámara se requiere HTTPS o `localhost`. [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API) · [Captura de medios](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) · [jsQR](https://github.com/cozmo/jsQR).
 
 Las pruebas automatizadas confirman la edición de la transcripción, la denegación de micrófono, la lectura del PNG y de fotogramas de una cámara emulada, el rechazo de un QR externo y la liberación del flujo de video. El diálogo reconoce los códigos con formato `IHM:PRODUCTO:<id>` y consulta la ficha existente en la API.
+
+## 4. Exposición y documentación
+
+La [carpeta de entrega](entrega-final/README.md) reúne el Word, el PowerPoint editable con notas de exposición, 37 capturas y los resultados de la verificación. Hay siete capturas por cada uno de los cuatro anchos. Las nueve restantes documentan la vista 3D, estados WebXR y de voz emulados y la lectura del PNG del QR hasta la ficha real de la demo.
+
+Se ejecutaron 66 pruebas Playwright, cuatro de ellas con la API y MySQL reales. El backend aprobó 53 pruebas con JDK 21. La captura reproducible aprobó sus cinco escenarios, sin desbordamiento horizontal ni infracciones de Axe en los 37 estados. Se registraron 19 observaciones de Axe para revisión manual. Los JSON permiten consultar el detalle por pantalla.
+
+En un Samsung Galaxy A50 con Android 11 y Chrome 158, se comprobó la disponibilidad de WebXR inmersivo, voz y cámara en `localhost`. La vista 3D, el QR desde imagen y ambos recorridos con API real se ejecutaron en el navegador del teléfono mediante Chrome DevTools. [Registro de Android](entrega-final/evidencias/android.json).
+
+El guion presenta el segundo recorrido como carrito → entrega → revisión → confirmación simulada. La auditoría de accesibilidad de Falabella y sus barreras B01–B07 quedan como antecedente. Los archivos incluyen lo observado y los límites de la verificación.

@@ -1,0 +1,16 @@
+{
+  "device": "Samsung Galaxy A50, Android 11, Chrome 158",
+  "secure": true,
+  "viewportCSS": 411,
+  "horizontalOverflow": false,
+  "immersiveAR": true,
+  "speechAPI": true,
+  "cameraAPI": true,
+  "viewer3D": "verificada",
+  "qrFromImage": "verificado",
+  "twoShoppingFlows": "verificados",
+  "checkout": "retiro simulado con API y MySQL reales",
+  "nativeCameraCapture": "pendiente",
+  "nativeSpeechRecognition": "pendiente",
+  "interaction": "automatizada mediante Chrome DevTools y eventos DOM"
+}

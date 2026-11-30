@@ -1,0 +1,107 @@
+[
+  {
+    "file": "ra-vista-previa.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".kitchen-content > p:nth-child(1)"
+          ],
+          [
+            ".kitchen-content > p:nth-child(4)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ra-busqueda-emulada.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "ra-superficie-emulada.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "ra-colocacion-emulada.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "voz-escuchando-emulada.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".search-tool > p:nth-child(1)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "voz-revision-emulada.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".search-tool > p:nth-child(1)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "voz-resultado.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "qr-reconocido.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            ".search-tool > p:nth-child(1)"
+          ],
+          [
+            "p[role=\"status\"][aria-atomic=\"true\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "qr-ficha.jpg",
+    "width": 390,
+    "scrollWidth": 390,
+    "violations": [],
+    "needsReview": []
+  }
+]

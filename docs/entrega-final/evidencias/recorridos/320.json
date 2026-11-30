@@ -1,0 +1,117 @@
+[
+  {
+    "file": "320-filtros.jpg",
+    "width": 320,
+    "scrollWidth": 320,
+    "violations": [],
+    "needsReview": []
+  },
+  {
+    "file": "320-catalogo.jpg",
+    "width": 320,
+    "scrollWidth": 320,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#site-search"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "320-ficha.jpg",
+    "width": 320,
+    "scrollWidth": 320,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#site-search"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "320-carrito.jpg",
+    "width": 320,
+    "scrollWidth": 320,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#site-search"
+          ],
+          [
+            "span[aria-hidden=\"true\"]"
+          ],
+          [
+            ".toast > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "320-entrega.jpg",
+    "width": 320,
+    "scrollWidth": 320,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#site-search"
+          ],
+          [
+            ".toast > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "320-revision.jpg",
+    "width": 320,
+    "scrollWidth": 320,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#site-search"
+          ],
+          [
+            ".toast > p"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "320-confirmacion.jpg",
+    "width": 320,
+    "scrollWidth": 320,
+    "violations": [],
+    "needsReview": [
+      {
+        "id": "color-contrast",
+        "targets": [
+          [
+            "#site-search"
+          ]
+        ]
+      }
+    ]
+  }
+]

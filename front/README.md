@@ -53,7 +53,9 @@ el origen permitido por defecto; no requieren ampliar CORS para ese caso.
 
 - Inicio con búsqueda y selección de productos.
 - Catálogo con seis filtros principales, filtros secundarios, chips para quitar selecciones, orden y paginación.
+- Búsqueda por voz con revisión del texto y lectura visual de QR por cámara o imagen.
 - Ficha con vendedor, características, cantidad y agregado al carrito.
+- Vista 3D y realidad aumentada en la ficha Philips de referencia. La RA requiere un navegador y un móvil compatibles con WebXR.
 - Favoritos y comparación de hasta tres productos.
 - Carrito editable con límites por producto y estados vacíos.
 - Domicilio y retiro según compatibilidad; formulario con errores asociados y alternativa sin número.
@@ -72,9 +74,12 @@ El botón visible «Confirmar compra» utiliza el cierre simulado del contrato. 
 | `npm run preview` | Vista local del build; requiere resolver `/api` por separado |
 | `npm run test:e2e` | Pruebas de interfaz con respuestas HTTP controladas |
 | `npm run test:integration` | Casos con API real, activados con `IHM_LIVE_API=1` |
+| `npm run audit:rubrica` | Recorridos con API real, capturas y resultados de Axe para la entrega final |
 | `npm run format` | Formato del código y pruebas con Prettier |
 
 ## Pruebas de navegador
+
+La [guía de la entrega final](../docs/entrega-final/README.md) explica cómo ejecutar y demostrar los recorridos y las funciones con cámara y micrófono.
 
 Instala Chromium una vez:
 

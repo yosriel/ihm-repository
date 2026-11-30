@@ -102,6 +102,8 @@ Desde `back`, `sh ./mvnw verify` ejecuta la suite rápida existente. Las pruebas
 
 | Documento | Contenido |
 | --- | --- |
+| [Entrega final de IHC](docs/entrega-final/README.md) | Informe, diapositivas, evidencia y guion de demostración |
+| [Verificación de la rúbrica final](docs/RUBRICA_FINAL.md) | Responsividad, realidad aumentada, tecnologías integradas y sustento |
 | [Frontend](front/README.md) | Instalación, variables, comandos y solución de problemas |
 | [Especificación previa](docs/README_FRONTEND.md) | Guías originales de diseño y planificación |
 | [Arquitectura frontend](docs/FRONTEND.md) | Rutas, componentes, estado, API y decisiones de accesibilidad |
